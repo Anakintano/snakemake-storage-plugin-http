@@ -89,6 +89,14 @@ class StorageProviderSettings(StorageProviderSettingsBase):
         },
     )
 
+    user_agent: str = field(
+        default="snakemake-storage-plugin-http "
+        "(+https://github.com/snakemake/snakemake-storage-plugin-http)",
+        metadata={
+            "help": "User-Agent identifying the workflow when requesting HTTP data.",
+        },
+    )
+
 
 # Required:
 # Implementation of your storage provider
@@ -215,6 +223,7 @@ class StorageObject(StorageObjectRead):
             r = request(
                 self.query,
                 stream=stream,
+                headers={"User-Agent": self.provider.settings.user_agent},
                 auth=self.provider.settings.auth,
                 allow_redirects=self.provider.settings.allow_redirects,
             )
